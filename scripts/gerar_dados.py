@@ -11,6 +11,7 @@ R = random.Random(42)
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'dados'
 MESES = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro'.split()
 ANO = 2026
+ESCALA = 2.9  # multiplica as quantidades da venda direta
 
 VENDEDORES = {'BRUNA': 1.5, 'CAIO': 1.2, 'DIEGO': 1.0, 'ELISA': 0.8, 'OTAVIO': 0.6, 'GISELE': 0.4}
 COMPRADORES = ['HELENA', 'IGOR', 'JULIO']
@@ -18,22 +19,22 @@ ERROS = {'BRUNA': 'BRUNNA', 'GISELE': 'GISELI', 'IGOR': 'YGOR'}  # digitação t
 FORNECEDORES = ['ATACADO AURORA', 'PAPEL E CIA FICTICIA', 'DISTRIBUIDORA HORIZONTE', 'TEC MODELO', 'EMBALAGENS EXEMPLO',
                 'CASA DO TESTE', 'SUPRIMENTOS ALFA', 'COMERCIAL BETA', 'IMPORTADORA GAMA', 'LOJA DELTA']
 ERROS_FORN = {'ATACADO AURORA': 'ATACADO AURORRA', 'TEC MODELO': 'TECMODELO'}
-# produto na planilha, título no marketplace, custo unitário base, quantidade típica na venda direta
+# marcas e modelos inventados: produto na planilha, título no marketplace, custo unitário base, quantidade típica na venda direta
 PRODUTOS = [
-    ('PAPEL SULFITE A4 500 FOLHAS', 'Papel Sulfite A4 Pacote 500 Folhas Branco', 21.0, 40), ('PILHA ALCALINA AA C/4', 'Pilha Alcalina AA Cartela com 4', 7.5, 30),
-    ('PILHA ALCALINA AAA C/4', 'Pilha Alcalina AAA Cartela com 4', 7.2, 24), ('MOUSE USB OPTICO', 'Mouse USB Óptico com Fio Preto', 14.0, 12),
-    ('TECLADO USB ABNT2', 'Teclado USB ABNT2 com Fio', 29.0, 10), ('CABO HDMI 2M', 'Cabo HDMI 2 Metros Alta Velocidade', 9.8, 15),
-    ('MONITOR 24 POLEGADAS', 'Monitor LED 24 Polegadas Full HD', 460.0, 2), ('MINI PC 8GB 256GB SSD', 'Mini PC 8GB RAM 256GB SSD', 980.0, 2),
-    ('TONER PRETO COMPATIVEL', 'Toner Preto Compatível Alto Rendimento', 38.0, 8), ('CADEADO 40MM', 'Cadeado de Latão 40mm com 2 Chaves', 16.0, 12),
-    ('FILTRO DE LINHA 6 TOMADAS', 'Filtro de Linha 6 Tomadas Bivolt', 24.0, 10), ('ROTEADOR WIFI DUAL BAND', 'Roteador Wi-Fi Dual Band', 118.0, 4),
-    ('CANETA AZUL CX 50', 'Caneta Esferográfica Azul Caixa com 50', 28.0, 10), ('PASTA SUSPENSA CX 50', 'Pasta Suspensa Caixa com 50', 72.0, 5),
-    ('COPO DESCARTAVEL 200ML C/100', 'Copo Descartável 200ml Pacote com 100', 4.6, 80), ('SACO PLASTICO 60L C/100', 'Saco Plástico 60 Litros com 100', 19.0, 30),
-    ('DETERGENTE NEUTRO 5L', 'Detergente Neutro Galão 5 Litros', 13.0, 20), ('ALCOOL 70 1L', 'Álcool Líquido 70 1 Litro', 7.0, 36),
-    ('PAPEL TOALHA INTERFOLHA C/1000', 'Papel Toalha Interfolha 1000 Folhas', 12.5, 50), ('CAFE TORRADO MOIDO 500G', 'Café Torrado e Moído 500g', 15.5, 24),
-    ('LUVA NITRILICA CX 100', 'Luva Nitrílica Caixa com 100', 26.0, 12), ('HEADSET USB', 'Headset USB com Microfone', 62.0, 6),
-    ('WEBCAM FULL HD', 'Webcam Full HD com Microfone', 88.0, 4), ('CALCULADORA DE MESA', 'Calculadora de Mesa 12 Dígitos', 23.0, 6),
+    ('RESMA PAPEL BRANQUELO A4', 'Resma de Papel Branquelo A4 Folha Lisa', 21.0, 40), ('PILHA VOLTIX MEDIA C/4', 'Pilha Voltix Média Cartela com 4', 7.5, 30),
+    ('PILHA VOLTIX FINA C/4', 'Pilha Voltix Fina Cartela com 4', 7.2, 24), ('MOUSE KLIKO M10', 'Mouse Kliko M10 com Fio Grafite', 14.0, 12),
+    ('TECLADO KLIKO T20', 'Teclado Kliko T20 com Fio Grafite', 29.0, 10), ('CABO DE VIDEO CONECTAZ 3M', 'Cabo de Vídeo Conectaz 3 Metros', 9.8, 15),
+    ('MONITOR VISTALUX V24', 'Monitor Vistalux V24 Tela Fosca', 460.0, 2), ('COMPUTADOR COMPACTO NUBIX N1', 'Computador Compacto Nubix N1', 980.0, 2),
+    ('TONER TINTAMAX TX5', 'Toner Tintamax TX5 Preto', 38.0, 8), ('CADEADO TRANKAX F4', 'Cadeado Trankax F4 com Chaves', 16.0, 12),
+    ('EXTENSAO ENERGIZA 6 SAIDAS', 'Extensão Energiza 6 Saídas', 24.0, 10), ('ROTEADOR REDELUX R3', 'Roteador Redelux R3 Duas Antenas', 118.0, 4),
+    ('CANETA RABISKO AZUL C/50', 'Caneta Rabisko Azul Caixa com 50', 28.0, 10), ('PASTA ARKIVO PENDURAVEL C/50', 'Pasta Arkivo Pendurável Caixa com 50', 72.0, 5),
+    ('COPO GOLINHO 180 C/100', 'Copo Golinho 180 Pacote com 100', 4.6, 80), ('SACO RESISTEX GRANDE C/100', 'Saco Resistex Grande Pacote com 100', 19.0, 30),
+    ('DETERGENTE ESPUMIL GALAO', 'Detergente Espumil Galão', 13.0, 20), ('ALCOOL LIMPIX FRASCO', 'Álcool Limpix Frasco', 7.0, 36),
+    ('TOALHA DE PAPEL SEKITO C/1000', 'Toalha de Papel Sekito com 1000', 12.5, 50), ('CAFE SERRA INVENTADA 500', 'Café Serra Inventada 500', 15.5, 24),
+    ('LUVA PROTEGEX AZUL C/100', 'Luva Protegex Azul Caixa com 100', 26.0, 12), ('HEADSET SONORIX H7', 'Headset Sonorix H7 com Microfone', 62.0, 6),
+    ('CAMERA WEB OLHAR O2', 'Câmera Web Olhar O2 com Microfone', 88.0, 4), ('CALCULADORA KONTAZ K12', 'Calculadora Kontaz K12', 23.0, 6),
 ]
-PESO_ML = [3, 9, 8, 6, 4, 6, 1, 2, 5, 7, 4, 2, 2, 1, 1, 1, .5, .5, 1, 1, 3, 3, 2, 2]
+PESO_ML = [3, 9, 8, 6, 4, 6, 40, 42, 5, 7, 4, 2, 2, 1, 1, 1, .5, .5, 1, 1, 3, 3, 2, 2]
 
 
 def escolhe(d):
@@ -63,7 +64,7 @@ def compras():
                 i = R.randrange(len(PRODUTOS)); p, _, base, q0 = PRODUTOS[i]
                 forn = FORNECEDORES[(i + R.choice([0, 0, 0, 3, 5])) % len(FORNECEDORES)]
                 custo = round(base * (1 + .012 * m * R.uniform(-.3, 1.4)) * R.uniform(.92, 1.1), 2)
-                qtd = max(1, round(q0 * R.lognormvariate(0, .5)))
+                qtd = max(1, round(q0 * ESCALA * R.lognormvariate(0, .5)))
                 margem = min(max(R.gauss(alvo, .05), -.1), .55)
                 venda = round(custo / (1 - margem), 2)
                 estoque = R.random()

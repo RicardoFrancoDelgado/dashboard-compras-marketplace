@@ -3,7 +3,7 @@
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()
 const STOP = new Set(['DE', 'DA', 'DO', 'DAS', 'DOS', 'C', 'COM', 'P', 'PARA', 'E', 'A', 'O', 'EM', 'UND', 'UNID', 'UN', 'PCT', 'CX'])
 
-// chave de produto tolerante a variações ("SACO PLASTICO 60L" = "SACO DE PLASTICO 60L")
+// chave de produto tolerante a variações ("SACO RESISTEX GRANDE" = "SACO DE RESISTEX GRANDE")
 export function chaveProduto(nome) {
   const t = semAcento(nome).replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter((x) => x && !STOP.has(x))
   return [...new Set(t)].sort().join(' ') || '(SEM DESCRIÇÃO)'
